@@ -2052,6 +2052,31 @@ test('auto basemap keeps its current style without sun data and restarts on day-
   setConnected(card, false);
 });
 
+test('theme basemap follows Home Assistant dark mode, ignores the sun and restarts on theme changes', async () => {
+  const themedHass = (darkMode, states = {}) => ({ ...issueHass(states), themes: { darkMode } });
+  const harness = createHarness();
+  const card = new harness.Card();
+  card.setConfig(issueConfig({ basemap_style: 'theme' }));
+  card.hass = themedHass(false, { 'sun.sun': { state: 'below_horizon', attributes: {} } });
+  setConnected(card, true);
+  await flushUntil(() => timeline(card)?.children.length === 9);
+
+  const lightMap = harness.leafletState.maps[0];
+  assert.match(harness.leafletState.tileLayerCalls[0].url, /basemap_default/);
+
+  card.hass = themedHass(false, { 'sun.sun': { state: 'above_horizon', attributes: {} } });
+  await Promise.resolve();
+  assert.equal(harness.leafletState.maps.length, 1);
+  assert.equal(lightMap.removed, false);
+
+  card.hass = themedHass(true);
+  await flushUntil(() => harness.leafletState.maps.length === 2 && timeline(card)?.children.length === 9);
+  assert.equal(lightMap.removed, true);
+  assert.match(harness.leafletState.tileLayerCalls[1].url, /basemap_dark/);
+
+  setConnected(card, false);
+});
+
 test('town and city names are opt-in BOM tiles above the weather layer', async () => {
   const defaultHarness = createHarness();
   const defaultCard = await initializeCard(defaultHarness, issueConfig());

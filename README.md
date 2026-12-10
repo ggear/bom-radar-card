@@ -125,7 +125,7 @@ not need conversion.
 | `map_height` | number | `300` | Map height in pixels. YAML values are capped at 4096 px. Classic radar cards fit their square picture to the card width when this is left out or set to `auto`. |
 | `allow_overzoom` | boolean | `false` | Scale BOM's native z8 radar tiles up to display zoom 10. |
 | `basemap_provider` | string | `bom` | `bom`, `carto`, `stadia`, or `esri`. |
-| `basemap_style` | string | `auto` | Provider style, including automatic day/night switching where supported. |
+| `basemap_style` | string | `auto` | Provider style, including automatic day/night switching (`auto`, from `sun.sun`) or following Home Assistant's light/dark theme (`theme`) where supported. |
 | `carto_api_key` | string | none | CARTO browser key. Required for watermark-free CARTO raster tiles and never sent to another provider. |
 | `basemap_api_key` | string | none | Optional Stadia Maps or Esri browser key. Never sent to BOM or CARTO. |
 | `bom_reference_layers` | list | none | Add `state_borders`, `towns_and_cities`, `coastal_areas`, `forecast_districts`, `drainage_divisions`, `railways`, or `lakes`. |
